@@ -32,7 +32,7 @@ resource "aws_security_group" "aws-sg"{
     egress{
         from_port = 0
         to_port = 0
-        protocol = "tcp"
+        protocol = "-1"
         description = "SSH Egress"
         cidr_blocks = ["0.0.0.0/0"]
     }
@@ -94,6 +94,7 @@ resource "tls_private_key" "rsa" {
 resource "local_file" "ssh_key" {
   filename = "${path.module}/my-key.pem"
   content  = tls_private_key.rsa.private_key_pem
+  file_permission = "0400"
 }
 
 resource "aws_instance" "aws-ec2"{
